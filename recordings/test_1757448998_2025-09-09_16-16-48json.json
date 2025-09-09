@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "name": "test_1757448998",
+    "created": "2025-09-09T16:16:48.425034",
+    "duration": 10.34,
+    "browser": "chromium",
+    "headless": false,
+    "original_steps": [
+      "Open up www.wikipedia.org",
+      "Verify the Wikipedia logo is visible",
+      "Click on the search box",
+      "Type \"test automation\" in the search box",
+      "Press Enter to search",
+      "Assert the URL contains /wiki",
+      "Wait 2 seconds"
+    ],
+    "action_count": 7
+  },
+  "actions": [
+    {
+      "id": 1,
+      "timestamp": 1.55,
+      "action": "navigate",
+      "target": "www.wikipedia.org",
+      "value": null,
+      "selector_type": "url",
+      "exact_selector": null,
+      "success": true
+    },
+    {
+      "id": 2,
+      "timestamp": 2.82,
+      "action": "verify",
+      "target": "Wikipedia logo",
+      "value": null,
+      "selector_type": "text",
+      "exact_selector": null,
+      "success": true
+    },
+    {
+      "id": 3,
+      "timestamp": 4.31,
+      "action": "click",
+      "target": "search box",
+      "value": null,
+      "selector_type": "text",
+      "exact_selector": "input[type='search']",
+      "success": true
+    },
+    {
+      "id": 4,
+      "timestamp": 5.42,
+      "action": "type",
+      "target": "search box",
+      "value": "test automation",
+      "selector_type": "text",
+      "exact_selector": "input[type='search']",
+      "success": true
+    },
+    {
+      "id": 5,
+      "timestamp": 6.54,
+      "action": "press_enter",
+      "target": "search input",
+      "value": null,
+      "selector_type": "text",
+      "exact_selector": "input[type='search']",
+      "success": true
+    },
+    {
+      "id": 6,
+      "timestamp": 7.36,
+      "action": "assert",
+      "target": "url_contains",
+      "value": "/wiki",
+      "selector_type": "text",
+      "exact_selector": null,
+      "success": true
+    },
+    {
+      "id": 7,
+      "timestamp": 10.34,
+      "action": "wait",
+      "target": null,
+      "value": "2 seconds",
+      "selector_type": null,
+      "exact_selector": null,
+      "success": true
+    }
+  ]
+}

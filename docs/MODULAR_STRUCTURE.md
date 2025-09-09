@@ -16,7 +16,12 @@ src/
     ├── verification.py             # VerificationManager class
     ├── browser_manager.py          # BrowserManager class
     ├── action_executor.py          # ActionExecutor class
-    └── cli.py                      # UITestExecutor class + CLI interface
+    ├── cli.py                      # UITestExecutor class + CLI interface
+    └── recording/                  # Recording and replay system
+        ├── __init__.py             # Recording package initialization
+        ├── recorder.py             # TestRecorder class
+        ├── loader.py               # RecordingLoader class
+        └── storage.py              # RecordingStorage class
 ```
 
 ### Core Modules
@@ -50,8 +55,14 @@ src/
    - Main orchestrator that coordinates all modules
    - Provides the command-line interface
    - Manages test execution flow
+   - Supports recording and replay modes
 
-7. **`__init__.py`** - Package initialization
+7. **`recording/`** - Recording and replay system
+   - **`recorder.py`** - `TestRecorder` class: Records test actions with exact selectors
+   - **`loader.py`** - `RecordingLoader` class: Loads and manages recorded tests
+   - **`storage.py`** - `RecordingStorage` class: Handles recording file storage and metadata
+
+8. **`__init__.py`** - Package initialization
    - Makes the directory a Python package
    - Exports all public classes and functions
 
@@ -95,15 +106,23 @@ kb-ui-test-cli/
 │       ├── verification.py      # VerificationManager class
 │       ├── browser_manager.py   # BrowserManager class
 │       ├── action_executor.py   # ActionExecutor class
-│       └── cli.py               # UITestExecutor + CLI
+│       ├── cli.py               # UITestExecutor + CLI
+│       └── recording/           # Recording and replay system
+│           ├── __init__.py      # Recording package initialization
+│           ├── recorder.py      # TestRecorder class
+│           ├── loader.py        # RecordingLoader class
+│           └── storage.py       # RecordingStorage class
 ├── examples/                     # Test example files
+├── recordings/                   # Recorded test files (JSON format)
+│   ├── index.json              # Recording metadata index
+│   └── *.json                  # Individual recording files
 ├── ui_test_cli.py               # Main entry point script
 ├── requirements.txt             # Python dependencies
 ├── setup.sh / setup.bat         # Setup scripts
 ├── README.md                    # Main documentation
-├── MODULAR_STRUCTURE.md         # This file
-├── SECURITY.md                  # Security guidelines
-├── demo_usage.md                # Usage examples
+├── docs/                        # Documentation directory
+│   ├── MODULAR_STRUCTURE.md    # This file
+│   └── SECURITY.md             # Security guidelines
 ├── .gitignore                   # Git ignore rules
 ├── env.example                  # Environment template
 └── config.example               # Configuration template
@@ -115,19 +134,28 @@ kb-ui-test-cli/
 cli.py (UITestExecutor)
 ├── test_parser.py (TestStepParser)
 ├── browser_manager.py (BrowserManager)
-└── action_executor.py (ActionExecutor)
-    ├── element_finder.py (ElementFinder)
-    └── verification.py (VerificationManager)
+├── action_executor.py (ActionExecutor)
+│   ├── element_finder.py (ElementFinder)
+│   └── verification.py (VerificationManager)
+└── recording/ (Recording System)
+    ├── recorder.py (TestRecorder)
+    ├── loader.py (RecordingLoader)
+    └── storage.py (RecordingStorage)
 ```
 
 ## Usage
 
-The refactored code maintains the same external interface:
+The refactored code maintains the same external interface with new recording capabilities:
 
 ```bash
-# Same command-line usage
-python ui_test_cli.py examples/example_test.txt
-python ui_test_cli.py examples/wikipedia_test.txt --keep-open
+# Basic test execution
+python ui_test_cli.py run examples/example_test.txt
+python ui_test_cli.py run examples/wikipedia_test.txt --keep-open
+
+# Recording and replay functionality
+python ui_test_cli.py run examples/example_test.txt --record
+python ui_test_cli.py replay test_1757448998_2025-09-09_16-16-48json.json
+python ui_test_cli.py list-recordings
 ```
 
 ## Migration Notes
@@ -146,6 +174,9 @@ The modular structure makes it easy to add:
 - **New Verification Methods**: Enhance `VerificationManager`
 - **Different Browser Engines**: Extend `BrowserManager`
 - **Alternative Parsers**: Replace `TestStepParser` with other NLP services
+- **Recording Enhancements**: Add video recording, screenshot capture, or performance metrics
+- **Test Data Management**: Extend `RecordingStorage` for test data and fixtures
+- **Parallel Execution**: Add support for running multiple tests simultaneously
 
 ## Development Guidelines
 

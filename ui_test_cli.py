@@ -11,7 +11,7 @@ import os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
 # Import and run the CLI
-from ui_test_cli.cli import run_tests
+from ui_test_cli.cli import cli
 
 if __name__ == '__main__':
-    run_tests()
+    cli()

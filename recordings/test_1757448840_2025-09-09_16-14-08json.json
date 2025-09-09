@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "name": "test_1757448840",
+    "created": "2025-09-09T16:14:08.885433",
+    "duration": 8.68,
+    "browser": "chromium",
+    "headless": false,
+    "original_steps": [
+      "Open up www.google.com",
+      "Type \"automated testing is awesome\" in the search box",
+      "Press Enter to search",
+      "Wait 3 seconds"
+    ],
+    "action_count": 4
+  },
+  "actions": [
+    {
+      "id": 1,
+      "timestamp": 1.52,
+      "action": "navigate",
+      "target": "www.google.com",
+      "value": null,
+      "selector_type": "url",
+      "exact_selector": null,
+      "success": true
+    },
+    {
+      "id": 2,
+      "timestamp": 3.16,
+      "action": "type",
+      "target": "search box",
+      "value": "automated testing is awesome",
+      "selector_type": "text",
+      "exact_selector": "textarea[name='q']",
+      "success": true
+    },
+    {
+      "id": 3,
+      "timestamp": 5.01,
+      "action": "press_enter",
+      "target": "search input",
+      "value": null,
+      "selector_type": "text",
+      "exact_selector": "textarea[name='q']",
+      "success": true
+    },
+    {
+      "id": 4,
+      "timestamp": 8.68,
+      "action": "wait",
+      "target": null,
+      "value": "3 seconds",
+      "selector_type": null,
+      "exact_selector": null,
+      "success": true
+    }
+  ]
+}

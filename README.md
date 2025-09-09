@@ -10,6 +10,8 @@ A command-line tool for executing UI tests using natural language descriptions. 
 - **Playwright Automation**: Reliable browser automation with element detection
 - **Visual Execution**: See the browser during test execution (non-headless by default)
 - **Browser Inspection**: Keep browser open after tests to inspect results
+- **Test Recording & Replay**: Record test executions and replay them with exact selectors
+- **Fast Replay**: Replay tests without API calls using captured element selectors
 - **Modular Architecture**: Clean, maintainable code structure with separate modules
 
 ## Architecture
@@ -26,7 +28,12 @@ src/
     ├── verification.py       # Element verification and page state assertions
     ├── browser_manager.py    # Browser lifecycle and operations
     ├── action_executor.py    # Action execution
-    └── cli.py                # Main orchestrator and CLI interface
+    ├── cli.py                # Main orchestrator and CLI interface
+    └── recording/            # Recording and replay system
+        ├── __init__.py       # Recording package initialization
+        ├── recorder.py       # TestRecorder class
+        ├── loader.py         # RecordingLoader class
+        └── storage.py        # RecordingStorage class
 ```
 
 ### Project Structure
@@ -35,6 +42,9 @@ kb-ui-test-cli/
 ├── src/                      # Source code directory
 │   └── ui_test_cli/         # Main package
 ├── examples/                 # Test example files
+├── recordings/               # Recorded test files (JSON format)
+│   ├── index.json           # Recording metadata index
+│   └── *.json               # Individual recording files
 ├── ui_test_cli.py           # Main entry point script
 ├── requirements.txt         # Python dependencies
 ├── setup.sh / setup.bat     # Setup scripts
@@ -107,23 +117,55 @@ setup.bat
 ### Basic Usage
 
 ```bash
-python ui_test_cli.py examples/example_test.txt
+# Run tests from a file
+python ui_test_cli.py run examples/example_test.txt
+
+# Record test execution for later replay
+python ui_test_cli.py run examples/example_test.txt --record
+
+# Replay a recorded test
+python ui_test_cli.py replay test_1757448998_2025-09-09_16-16-48json.json
+
+# List all available recordings
+python ui_test_cli.py list-recordings
 ```
 
 ### Command Line Options
 
+#### Run Command
 - `--headless`: Run browser in headless mode (no visible browser window)
 - `--keep-open`: Keep browser open after test completion for inspection
+- `--record`: Record the test execution for later replay
 
 ```bash
 # Run in headless mode
-python ui_test_cli.py examples/example_test.txt --headless
+python ui_test_cli.py run examples/example_test.txt --headless
 
 # Keep browser open after completion
-python ui_test_cli.py examples/example_test.txt --keep-open
+python ui_test_cli.py run examples/example_test.txt --keep-open
 
-# Combine both options
-python ui_test_cli.py examples/example_test.txt --headless --keep-open
+# Record test execution
+python ui_test_cli.py run examples/example_test.txt --record
+
+# Combine options
+python ui_test_cli.py run examples/example_test.txt --record --keep-open
+```
+
+#### Replay Command
+- `--keep-open`: Keep browser open after replay completion for inspection
+
+```bash
+# Replay a recorded test
+python ui_test_cli.py replay test_file.json
+
+# Replay with browser kept open
+python ui_test_cli.py replay test_file.json --keep-open
+```
+
+#### List Recordings Command
+```bash
+# List all available recordings
+python ui_test_cli.py list-recordings
 ```
 
 ### Writing Test Files
@@ -139,6 +181,75 @@ Enter myusername in the username field
 Enter mypassword in the password field
 Click the submit button
 ```
+
+## Recording & Replay System
+
+The tool includes a powerful recording and replay system that captures exact element selectors for faster, more reliable test execution.
+
+### Recording Tests
+
+When you run a test with the `--record` flag, the tool captures:
+- **Exact Element Selectors**: The precise CSS selectors that worked
+- **Action Timing**: Original timing between actions
+- **Success/Failure Status**: Whether each action succeeded
+- **Metadata**: Test name, duration, browser info, action count
+
+```bash
+# Record a test execution
+python ui_test_cli.py run examples/example_test.txt --record
+```
+
+### Replaying Tests
+
+Replay recorded tests without API calls or element finding:
+- **Faster Execution**: No OpenAI API calls needed
+- **More Reliable**: Uses exact selectors that worked before
+- **Offline Capable**: No internet connection required
+- **Fallback Support**: Falls back to element finding if exact selector fails
+
+```bash
+# Replay a recorded test
+python ui_test_cli.py replay test_1757448998_2025-09-09_16-16-48json.json
+
+# List all recordings
+python ui_test_cli.py list-recordings
+```
+
+### Recording Data Format
+
+Recordings are stored as JSON files with the following structure:
+
+```json
+{
+  "metadata": {
+    "name": "test_1757448998",
+    "created": "2025-09-09T16:16:48.425034",
+    "duration": 10.34,
+    "browser": "chromium",
+    "headless": false,
+    "action_count": 7
+  },
+  "actions": [
+    {
+      "id": 1,
+      "timestamp": 1.52,
+      "action": "click",
+      "target": "search box",
+      "exact_selector": "input[name='q']",
+      "success": true
+    }
+  ]
+}
+```
+
+### Benefits of Recording & Replay
+
+- **Performance**: Replay is much faster (no API calls, no element finding)
+- **Reliability**: Uses exact selectors that worked before
+- **Debugging**: See exactly what actions were performed
+- **Regression Testing**: Replay tests to verify fixes
+- **Offline Execution**: No internet required for replay
+- **Sharing**: Share test recordings with team members
 
 ## Supported Actions
 
@@ -233,6 +344,15 @@ python ui_test_cli.py test.txt --headless
 ## Example Test Scenarios
 
 ### Google Search Test
+```bash
+# Run the test
+python ui_test_cli.py run examples/google_test.txt
+
+# Record the test for later replay
+python ui_test_cli.py run examples/google_test.txt --record
+```
+
+**Test file content (`examples/google_test.txt`)**:
 ```
 Open up www.google.com
 Type "Playwright automation testing" in the search box
@@ -241,6 +361,16 @@ Wait 3 seconds
 ```
 
 ### Wikipedia Test (CAPTCHA-free)
+```bash
+# Run the test
+python ui_test_cli.py run examples/wikipedia_test.txt
+
+# Record and replay
+python ui_test_cli.py run examples/wikipedia_test.txt --record
+python ui_test_cli.py replay test_1757448998_2025-09-09_16-16-48json.json
+```
+
+**Test file content (`examples/wikipedia_test.txt`)**:
 ```
 Open up www.wikipedia.org
 Verify the Wikipedia logo is visible
@@ -252,6 +382,12 @@ Wait 2 seconds
 ```
 
 ### Google Test with CAPTCHA Handling
+```bash
+# Run the test
+python ui_test_cli.py run examples/google_captcha_test.txt
+```
+
+**Test file content (`examples/google_captcha_test.txt`)**:
 ```
 Open up www.google.com
 Verify the Google logo is visible
@@ -263,6 +399,12 @@ Wait 3 seconds
 ```
 
 ### Form Filling
+```bash
+# Run the test
+python ui_test_cli.py run examples/form_test.txt
+```
+
+**Test file content (`examples/form_test.txt`)**:
 ```
 Open up www.contact.example.com
 Enter John Doe in the name field
@@ -283,6 +425,9 @@ Click the send button
 6. **Element detection failures**: Try different phrasings or use more specific element descriptions
 7. **Environment issues**: Make sure you're using the correct conda environment (`conda activate your-actual-env-name`)
 8. **Import errors**: Ensure all dependencies are installed in the active environment
+9. **Recording file not found**: Make sure the recording file exists in the `recordings/` directory
+10. **Replay failures**: If exact selectors fail, the tool will fall back to element finding. Check if the page structure has changed
+11. **Recording issues**: Ensure the `recordings/` directory exists and is writable
 
 ## Security
 

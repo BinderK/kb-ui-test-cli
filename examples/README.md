@@ -19,13 +19,22 @@ Run any example test:
 
 ```bash
 # From the project root
-python ui_test_cli.py examples/example_test.txt
+python ui_test_cli.py run examples/example_test.txt
 
 # With browser kept open for inspection
-python ui_test_cli.py examples/wikipedia_test.txt --keep-open
+python ui_test_cli.py run examples/wikipedia_test.txt --keep-open
 
 # In headless mode
-python ui_test_cli.py examples/google_with_captcha_handling.txt --headless
+python ui_test_cli.py run examples/google_with_captcha_handling.txt --headless
+
+# Record test execution for later replay
+python ui_test_cli.py run examples/example_test.txt --record
+
+# Replay a recorded test
+python ui_test_cli.py replay test_1757448998_2025-09-09_16-16-48json.json
+
+# List all available recordings
+python ui_test_cli.py list-recordings
 ```
 
 ## Creating Your Own Tests
@@ -33,7 +42,8 @@ python ui_test_cli.py examples/google_with_captcha_handling.txt --headless
 1. Create a new `.txt` file in this folder
 2. Write test steps in natural language (one per line)
 3. Use comments with `#` for documentation
-4. Run with: `python ui_test_cli.py examples/your_test.txt`
+4. Run with: `python ui_test_cli.py run examples/your_test.txt`
+5. Record for replay: `python ui_test_cli.py run examples/your_test.txt --record`
 
 ## Test Step Examples
 
