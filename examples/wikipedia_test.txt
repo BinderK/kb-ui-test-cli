@@ -1,0 +1,10 @@
+# Alternative test sites that don't have CAPTCHA
+# These are better for automated testing
+
+Open up www.wikipedia.org
+Verify the Wikipedia logo is visible
+Click on the search box
+Type "test automation" in the search box
+Press Enter to search
+Assert the URL contains /wiki
+Wait 2 seconds

@@ -1,0 +1,10 @@
+# Google test with CAPTCHA handling
+# This shows how to handle CAPTCHA if it appears
+
+Open up www.google.com
+Verify the Google logo is visible
+Type "test search" in the search box
+Press Enter to search
+Handle CAPTCHA if present
+Assert the URL contains /search
+Wait 3 seconds

@@ -1,0 +1,7 @@
+# Example UI Test Steps
+# Each line represents a test step in natural language
+
+Open up www.google.com
+Type "automated testing is awesome" in the search box
+Press Enter to search
+Wait 3 seconds
