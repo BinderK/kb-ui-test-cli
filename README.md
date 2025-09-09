@@ -10,6 +10,39 @@ A command-line tool for executing UI tests using natural language descriptions. 
 - **Playwright Automation**: Reliable browser automation with element detection
 - **Visual Execution**: See the browser during test execution (non-headless by default)
 - **Browser Inspection**: Keep browser open after tests to inspect results
+- **Modular Architecture**: Clean, maintainable code structure with separate modules
+
+## Architecture
+
+The tool has been refactored into a clean modular structure with organized source code:
+
+### Source Code Structure
+```
+src/
+└── ui_test_cli/
+    ├── __init__.py           # Package initialization
+    ├── test_parser.py        # OpenAI API integration and natural language parsing
+    ├── element_finder.py     # Element detection strategies
+    ├── verification.py       # Element verification and page state assertions
+    ├── browser_manager.py    # Browser lifecycle and operations
+    ├── action_executor.py    # Action execution
+    └── cli.py                # Main orchestrator and CLI interface
+```
+
+### Project Structure
+```
+kb-ui-test-cli/
+├── src/                      # Source code directory
+│   └── ui_test_cli/         # Main package
+├── examples/                 # Test example files
+├── ui_test_cli.py           # Main entry point script
+├── requirements.txt         # Python dependencies
+├── setup.sh / setup.bat     # Setup scripts
+├── README.md               # This file
+└── ...                     # Other config and docs
+```
+
+See `docs/MODULAR_STRUCTURE.md` for detailed documentation of the architecture.
 
 ## Installation
 
@@ -258,7 +291,7 @@ Click the send button
 - Never commit API keys or secrets to git
 - The `.env` file is already in `.gitignore`
 - Use the provided `env.example` as a template
-- See `SECURITY.md` for detailed security guidelines
+- See `docs/SECURITY.md` for detailed security guidelines
 
 ## Contributing
 
