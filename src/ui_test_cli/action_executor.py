@@ -147,7 +147,7 @@ class ActionExecutor:
             element.click()  # Focus the element first
             element.fill(str(value) if value else "")
         else:
-            # Try to click first to open any search dialogs or focus the element
+            # Try to click first to focus the element
             try:
                 element.click()
                 # Wait a moment for any dialogs to open
@@ -155,34 +155,8 @@ class ActionExecutor:
             except:
                 pass
             
-            # Now try to find the actual input field that might have appeared
-            input_selectors = [
-                "input[type='search']",
-                "input[type='text']",
-                "input[placeholder*='Search']",
-                "input[aria-label*='Search']",
-                "input[name='q']",
-                "input[class*='search']",
-                "input[class*='input']",
-                "textarea[placeholder*='Search']",
-                "div[contenteditable='true']"
-            ]
-            
-            input_found = False
-            for input_selector in input_selectors:
-                try:
-                    input_element = self.page.locator(input_selector).first
-                    if input_element.is_visible(timeout=1000):
-                        input_element.fill(str(value) if value else "")
-                        input_found = True
-                        selector = input_selector  # Use the found input selector
-                        break
-                except:
-                    continue
-            
-            if not input_found:
-                # Fallback to original element
-                element.fill(str(value) if value else "")
+            # Fill the specifically found element
+            element.fill(str(value) if value else "")
         
         print(f"✓ Typed '{value}' into {target}")
         return selector
